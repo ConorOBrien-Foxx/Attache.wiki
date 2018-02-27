@@ -62,3 +62,38 @@ Print[ V[1, 2, 3] ]
 ?? equivalently:
 Print[ [1, 2, 3] ]
 ```
+
+Alternatively, you can use the tie operator (`'`) to create arrays:
+
+```
+Print[1'2'3]
+```
+
+Hashes are created using `<~ ... ~>`. For example:
+
+```
+julia := <~
+     age -> 12,
+     name -> "julia"
+~>
+```
+
+This creates a hash with keys `"age"` and `"name"`.
+
+## Curried functions
+
+Simple curried functions can be created in two different ways. First, one can use the functional operators `&` and `&:` to bind arguments to a function. The following equivalences hold:
+
+```
+(f&x)[...args]     is the same as     (x&:f)[...args]     is the same as      f[...args, x]
+(x&f)[...args]     is the same as     (f&:x)[...args]     is the same as      f[x, ...args]
+```
+
+Using `<~` and `~>` to denote arguments. For example:
+
+```
+add3 := Add<~3~>
+Print[add3[4]]     ?? 7
+```
+
+This is ideal for functions with many parameters.
