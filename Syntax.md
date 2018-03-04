@@ -89,7 +89,7 @@ Simple curried functions can be created in two different ways. First, one can us
 (x&f)[...args]     is the same as     (f&:x)[...args]     is the same as      f[x, ...args]
 ```
 
-Using `<~` and `~>` to denote arguments. For example:
+One can use `<~` and `~>` to denote arguments. For example:
 
 ```
 add3 := Add<~3~>
