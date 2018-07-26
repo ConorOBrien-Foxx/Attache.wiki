@@ -22,6 +22,9 @@ If[i % 2 = 0,
   Print["i is odd"]
 ]
 ?? i is odd
+
+username := Chomp[ReadLine[]]
+Print[$"Hello, ${username}!"]
 ```
 
 ## Variables
